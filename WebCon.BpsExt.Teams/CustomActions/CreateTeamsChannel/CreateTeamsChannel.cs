@@ -6,53 +6,52 @@ using WebCon.BpsExt.Teams.CustomActions.Models;
 using WebCon.WorkFlow.SDK.ActionPlugins;
 using WebCon.WorkFlow.SDK.ActionPlugins.Model;
 
-namespace WebCon.BpsExt.Teams.CustomActions.CreateTeamsChannel
+namespace WebCon.BpsExt.Teams.CustomActions.CreateTeamsChannel;
+
+public class CreateTeamsChannel : CustomAction<CreateTeamsChannelConfig>
 {
-    public class CreateTeamsChannel : CustomAction<CreateTeamsChannelConfig>
+    private readonly StringBuilder _logger = new();
+
+    public override async Task RunAsync(RunCustomActionParams args)
     {
-        StringBuilder _logger = new StringBuilder();
-
-        public override async Task RunAsync(RunCustomActionParams args)
+        try
         {
-            try
-            {
-                var helper =  new BpsApiHelper(Configuration, args.Context, _logger);
-                var privilages = await helper.GetWorkflofInstancePrivilegesAsync(args.Context.CurrentDocument.ID);
-                await CreateChannelAsync(privilages, args.Context);
-            }
-            catch (Exception ex)
-            {
-                _logger.AppendLine(ex.ToString());
-                args.Message = ex.Message;
-                args.HasErrors = true;
-            }
-            finally
-            {
-                args.Context.PluginLogger.AppendInfo(_logger.ToString());
-                args.LogMessage = _logger.ToString();
-            }
+            var helper = new BpsApiHelper(Configuration, args.Context, _logger);
+            var privilages = await helper.GetWorkflofInstancePrivilegesAsync(args.Context.CurrentDocument.ID);
+            await CreateChannelAsync(privilages, args.Context);
         }
-
-        private async Task CreateChannelAsync(List<ElementPrivileges> users, ActionContextInfo context)
+        catch (Exception ex)
         {
-            var graphProvider = new GraphApiTeamHelper(Configuration, context, _logger);
-            var dataToSave = await graphProvider.CreateTeamsChannelAsync(users);
-            await SaveOnFormAsync(dataToSave, context);
+            _logger.AppendLine(ex.ToString());
+            args.Message = ex.Message;
+            args.HasErrors = true;
         }
-
-        private async Task SaveOnFormAsync(DataToSave data, ActionContextInfo context)
+        finally
         {
-            _logger.AppendLine("Saving data to fileds");
-            await SaveIfDefinedAsync(Configuration.AdditionalConfig.ChannelIdFieldId, data.ChannelId, context);
-            await SaveIfDefinedAsync(Configuration.AdditionalConfig.ChannelUrlFieldId, data.ChannelWebUrl, context);
-            await SaveIfDefinedAsync(Configuration.AdditionalConfig.TeamIdFieldId, data.TeamId, context);
+            args.Context.PluginLogger.AppendInfo(_logger.ToString());
+            args.LogMessage = _logger.ToString();
         }
+    }
 
-        private async Task SaveIfDefinedAsync(int? fieldId, string value, ActionContextInfo context)
-        {
-            if (fieldId != null)
-                await context.CurrentDocument.SetFieldValueAsync((int)fieldId, value);
+    private async Task CreateChannelAsync(List<ElementPrivileges> users, ActionContextInfo context)
+    {
+        var graphProvider = new GraphApiTeamHelper(Configuration, context, _logger);
+        var dataToSave = await graphProvider.CreateTeamsChannelAsync(users);
+        await SaveOnFormAsync(dataToSave, context);
+    }
 
-        }
+    private async Task SaveOnFormAsync(DataToSave data, ActionContextInfo context)
+    {
+        _logger.AppendLine("Saving data to fileds");
+        await SaveIfDefinedAsync(Configuration.AdditionalConfig.ChannelIdFieldId, data.ChannelId, context);
+        await SaveIfDefinedAsync(Configuration.AdditionalConfig.ChannelUrlFieldId, data.ChannelWebUrl, context);
+        await SaveIfDefinedAsync(Configuration.AdditionalConfig.TeamIdFieldId, data.TeamId, context);
+    }
+
+    private static async Task SaveIfDefinedAsync(int? fieldId, string value, ActionContextInfo context)
+    {
+        if (fieldId != null)
+            await context.CurrentDocument.SetFieldValueAsync((int)fieldId, value);
+
     }
 }

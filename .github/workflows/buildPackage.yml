@@ -6,34 +6,34 @@ on:
 jobs:
   build:
 
-    runs-on: windows-2019
+    runs-on: windows-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
     - name: Setup .NET
-      uses: actions/setup-dotnet@v2
+      uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 9.0.x       
+        dotnet-version: 10.0.x
     - name: Restore dependencies
       run: dotnet restore WebCon.BpsExt.Teams.sln
     - name: Build
-      run: dotnet build WebCon.BpsExt.Teams.sln  --no-restore --configuration Release 
+      run: dotnet build WebCon.BpsExt.Teams.sln --no-restore --configuration Release
     - uses: actions/upload-artifact@v4
       with:
-        name: WebCon.BpsExt.Teams${{ matrix.runs-on }}
+        name: WebCon.BpsExt.Teams
         path: |
-          WebCon.BpsExt.Teams/bin/Release/net9.0/WebCon.BpsExt.Teams.dll
-          WebCon.BpsExt.Teams/bin/Release/net9.0/WebCon.BpsExt.Teams.json
-          WebCon.BpsExt.Teams/bin/Release/net9.0/Microsoft.Graph.Core.dll
-          WebCon.BpsExt.Teams/bin/Release/net9.0/Microsoft.Graph.dll
-          WebCon.BpsExt.Teams/bin/Release/net9.0/Microsoft.Identity.Client.dll
-          WebCon.BpsExt.Teams/bin/Release/net9.0/Microsoft.Kiota.Abstractions.dll
-          WebCon.BpsExt.Teams/bin/Release/net9.0/Azure.Core.dll
-          WebCon.BpsExt.Teams/bin/Release/net9.0/Microsoft.Kiota.Authentication.Azure.dll
-          WebCon.BpsExt.Teams/bin/Release/net9.0/Microsoft.Kiota.Http.HttpClientLibrary.dll
-          WebCon.BpsExt.Teams/bin/Release/net9.0/Microsoft.Kiota.Serialization.Json.dll
-          WebCon.BpsExt.Teams/bin/Release/net9.0/Microsoft.Kiota.Serialization.Text.dll
-          WebCon.BpsExt.Teams/bin/Release/net9.0/Microsoft.Kiota.Serialization.Form.dll
-          WebCon.BpsExt.Teams/bin/Release/net9.0/Microsoft.Kiota.Serialization.Multipart.dll
-          WebCon.BpsExt.Teams/bin/Release/net9.0/Azure.Identity.dll Std.UriTemplate.dll
-          
+          WebCon.BpsExt.Teams/bin/Release/net10.0/WebCon.BpsExt.Teams.dll
+          WebCon.BpsExt.Teams/bin/Release/net10.0/WebCon.BpsExt.Teams.json
+          WebCon.BpsExt.Teams/bin/Release/net10.0/Microsoft.Graph.Core.dll
+          WebCon.BpsExt.Teams/bin/Release/net10.0/Microsoft.Graph.dll
+          WebCon.BpsExt.Teams/bin/Release/net10.0/Microsoft.Identity.Client.dll
+          WebCon.BpsExt.Teams/bin/Release/net10.0/Microsoft.Kiota.Abstractions.dll
+          WebCon.BpsExt.Teams/bin/Release/net10.0/Azure.Core.dll
+          WebCon.BpsExt.Teams/bin/Release/net10.0/Microsoft.Kiota.Authentication.Azure.dll
+          WebCon.BpsExt.Teams/bin/Release/net10.0/Microsoft.Kiota.Http.HttpClientLibrary.dll
+          WebCon.BpsExt.Teams/bin/Release/net10.0/Microsoft.Kiota.Serialization.Json.dll
+          WebCon.BpsExt.Teams/bin/Release/net10.0/Microsoft.Kiota.Serialization.Text.dll
+          WebCon.BpsExt.Teams/bin/Release/net10.0/Microsoft.Kiota.Serialization.Form.dll
+          WebCon.BpsExt.Teams/bin/Release/net10.0/Microsoft.Kiota.Serialization.Multipart.dll
+          WebCon.BpsExt.Teams/bin/Release/net10.0/Azure.Identity.dll
+          WebCon.BpsExt.Teams/bin/Release/net10.0/Std.UriTemplate.dll

@@ -6,12 +6,12 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>WebCon.BpsExt.Teams</RootNamespace>
     <AssemblyName>WebCon.BpsExt.Teams</AssemblyName>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <SignAssembly>true</SignAssembly>
     <AssemblyOriginatorKeyFile>temporary_key.snk</AssemblyOriginatorKeyFile>
-	<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
-	  <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-	  <EnableDefaultItems>false</EnableDefaultItems>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultItems>false</EnableDefaultItems>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="CustomActions\AddAtachmentsToChannel\AddAttachmentToChannel.cs" />
@@ -37,16 +37,19 @@
     <Folder Include="Publish\" />
   </ItemGroup>
   <ItemGroup>
-	  <PackageReference Include="Azure.Identity" Version="1.17.0" />
-	  <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.3" />
-	  <PackageReference Include="Microsoft.Graph" Version="5.96.0" />
-	  <PackageReference Include="Microsoft.Graph.Core" Version="3.2.4" />
-	  <PackageReference Include="Microsoft.Identity.Client" Version="4.79.2" />
-	  <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
-	  <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0" />
-	  <PackageReference Include="WEBCON.BPS.2026.SDK.Libraries" Version="26.1.1.26" />
-	  <PackageReference Include="WEBCON.BPS.2026.SDK.Libraries" Version="26.1.1.26">
-		<ExcludeAssets>runtime</ExcludeAssets>
-	</PackageReference>
+    <PackageReference Include="Azure.Identity" Version="1.17.0" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1">
+      <ExcludeAssets>runtime;native</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Graph" Version="5.96.0" />
+    <PackageReference Include="Microsoft.Graph.Core" Version="3.2.6" />
+    <PackageReference Include="Microsoft.Identity.Client" Version="4.79.2" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+    <PackageReference Include="WEBCON.SDK" Version="2027.1.1.21">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
   </ItemGroup>
 </Project>
