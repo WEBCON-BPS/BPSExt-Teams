@@ -1,37 +1,138 @@
 ﻿{
-    "extensions": [
-        {
-            "Guid": "a9ae7936-3589-43cf-ae2d-26f7dde9017b",
-            "Name": "CreateTeamsChannel",
-            "Description": "Action creates a team with one channel and adds to it all users who have access to the current workflow instance.",
-            "Assembly": "WebCon.BpsExt.Teams",
-            "Class": "WebCon.BpsExt.Teams.CustomActions.CreateTeamsChannel.CreateTeamsChannel",
-            "Type": "CustomAction"
-        },
-        {
-            "Guid": "efe97a34-121a-4015-9091-df9bef150f07",
-            "Name": "AddAttachmentsToChannel",
-            "Description": "Action adds attachments to Teams channel",
-            "Assembly": "WebCon.BpsExt.Teams",
-            "Class": "WebCon.BpsExt.Teams.CustomActions.AddAtachmentsToChannel.AddAttachmentsToChannel",
-            "Type": "CustomAction"
+  "$schema": "https://developer.webcon.com/schemas/package-manifest/v1/package-manifest.schema.json",
+  "package": {
+    "guid": "3730dd09-e2ba-41af-94be-e93ae2e01288",
+    "name": {
+      "default": "Microsoft Teams",
+      "translations": {
+        "pl": "Microsoft Teams",
+        "de": "Microsoft Teams"
+      }
+    },
+    "description": {
+      "default": "Plugins for integrating WEBCON with Microsoft Teams.",
+      "translations": {
+        "pl": "Dodatki do integracji WEBCON z Microsoft Teams.",
+        "de": "Plugins für die Integration von WEBCON mit Microsoft Teams."
+      }
+    },
+    "version": "1.0.0"
+  },
+  "extensions": [
+    {
+      "guid": "a9ae7936-3589-43cf-ae2d-26f7dde9017b",
+      "name": {
+        "default": "Create Teams channel",
+        "translations": {
+          "pl": "Utwórz kanał Teams",
+          "de": "Teams-Kanal erstellen"
         }
-    ],
-    "dependencies": [
-        "WebCon.BpsExt.Teams",
-        "Microsoft.Graph.Core",
-        "Microsoft.Graph",
-        "Microsoft.Identity.Client",
-        "Microsoft.Kiota.Http.HttpClientLibrary",
-        "Microsoft.Kiota.Serialization.Form",
-        "Microsoft.Kiota.Abstractions",
-        "Azure.Identity",
-        "Microsoft.Kiota.Serialization.Text",
-        "Std.UriTemplate",
-        "Microsoft.Kiota.Authentication.Azure",
-        "Microsoft.Kiota.Serialization.Json",
-        "Azure.Core",
-        "Microsoft.Kiota.Serialization.Multipart"
-    ],
-    "version": "26"
+      },
+      "description": {
+        "default": "Creates a team with one channel and adds to it all users who have access to the current workflow instance.",
+        "translations": {
+          "pl": "Tworzy zespół z jednym kanałem i dodaje do niego wszystkich użytkowników, którzy mają dostęp do bieżącej instancji obiegu.",
+          "de": "Erstellt ein Team mit einem Kanal und fügt alle Benutzer hinzu, die Zugriff auf die aktuelle Workflow-Instanz haben."
+        }
+      },
+      "assembly": "WebCon.BpsExt.Teams",
+      "class": "WebCon.BpsExt.Teams.CustomActions.CreateTeamsChannel.CreateTeamsChannel",
+      "type": "CustomAction",
+      "consents": {
+        "connections:credentials": {
+          "reason": {
+            "default": "Reads the client ID and client secret of the selected Microsoft Graph and WEBCON BPS REST API connections to authenticate against them.",
+            "translations": {
+              "pl": "Odczytuje identyfikator klienta i klucz tajny wybranych połączeń do Microsoft Graph i REST API WEBCON BPS, aby się w nich uwierzytelnić.",
+              "de": "Liest die Client-ID und den geheimen Clientschlüssel der ausgewählten Verbindungen zu Microsoft Graph und zur WEBCON BPS REST API, um sich dort zu authentifizieren."
+            }
+          }
+        },
+        "identity:read": {
+          "reason": {
+            "default": "Checks the account type of each user with access to the instance, so that only user accounts are added to the team.",
+            "translations": {
+              "pl": "Sprawdza typ konta każdego użytkownika z dostępem do instancji, aby do zespołu dodawać tylko konta użytkowników.",
+              "de": "Prüft den Kontotyp jedes Benutzers mit Zugriff auf die Instanz, damit nur Benutzerkonten zum Team hinzugefügt werden."
+            }
+          }
+        },
+        "network:outbound": {
+          "reason": {
+            "default": "Reads the instance privileges from the WEBCON BPS REST API and creates the team and the channel through Microsoft Graph.",
+            "translations": {
+              "pl": "Pobiera uprawnienia do instancji z REST API WEBCON BPS oraz tworzy zespół i kanał przez Microsoft Graph.",
+              "de": "Liest die Berechtigungen der Instanz aus der WEBCON BPS REST API und erstellt das Team und den Kanal über Microsoft Graph."
+            }
+          }
+        }
+      }
+    },
+    {
+      "guid": "efe97a34-121a-4015-9091-df9bef150f07",
+      "name": {
+        "default": "Add attachments to Teams channel",
+        "translations": {
+          "pl": "Dodaj załączniki do kanału Teams",
+          "de": "Anhänge zum Teams-Kanal hinzufügen"
+        }
+      },
+      "description": {
+        "default": "Uploads the attachments returned by the configured SQL query to a Teams channel.",
+        "translations": {
+          "pl": "Przesyła do kanału Teams załączniki zwrócone przez skonfigurowane zapytanie SQL.",
+          "de": "Lädt die von der konfigurierten SQL-Abfrage zurückgegebenen Anhänge in einen Teams-Kanal hoch."
+        }
+      },
+      "assembly": "WebCon.BpsExt.Teams",
+      "class": "WebCon.BpsExt.Teams.CustomActions.AddAtachmentsToChannel.AddAttachmentsToChannel",
+      "type": "CustomAction",
+      "consents": {
+        "attachments:read": {},
+        "connections:credentials": {
+          "reason": {
+            "default": "Reads the client ID and client secret of the selected Microsoft Graph connection to authenticate against it.",
+            "translations": {
+              "pl": "Odczytuje identyfikator klienta i klucz tajny wybranego połączenia do Microsoft Graph, aby się w nim uwierzytelnić.",
+              "de": "Liest die Client-ID und den geheimen Clientschlüssel der ausgewählten Microsoft-Graph-Verbindung, um sich dort zu authentifizieren."
+            }
+          }
+        },
+        "network:outbound": {
+          "reason": {
+            "default": "Uploads the attachments to the Teams channel through Microsoft Graph.",
+            "translations": {
+              "pl": "Przesyła załączniki do kanału Teams przez Microsoft Graph.",
+              "de": "Lädt die Anhänge über Microsoft Graph in den Teams-Kanal hoch."
+            }
+          }
+        },
+        "database:access": {
+          "reason": {
+            "default": "Runs the configured SQL query that returns the IDs of the attachments to upload.",
+            "translations": {
+              "pl": "Wykonuje skonfigurowane zapytanie SQL zwracające identyfikatory załączników do przesłania.",
+              "de": "Führt die konfigurierte SQL-Abfrage aus, die die IDs der hochzuladenden Anhänge zurückgibt."
+            }
+          }
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    "WebCon.BpsExt.Teams",
+    "Microsoft.Graph.Core",
+    "Microsoft.Graph",
+    "Microsoft.Identity.Client",
+    "Microsoft.Kiota.Http.HttpClientLibrary",
+    "Microsoft.Kiota.Serialization.Form",
+    "Microsoft.Kiota.Abstractions",
+    "Azure.Identity",
+    "Microsoft.Kiota.Serialization.Text",
+    "Std.UriTemplate",
+    "Microsoft.Kiota.Authentication.Azure",
+    "Microsoft.Kiota.Serialization.Json",
+    "Azure.Core",
+    "Microsoft.Kiota.Serialization.Multipart"
+  ]
 }

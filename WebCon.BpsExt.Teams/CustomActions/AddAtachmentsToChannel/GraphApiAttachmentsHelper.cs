@@ -8,37 +8,31 @@ using WebCon.BpsExt.Teams.CustomActions.GraphApi;
 using WebCon.WorkFlow.SDK.ActionPlugins.Model;
 using WebCon.WorkFlow.SDK.Documents.Model.Attachments;
 
-namespace WebCon.BpsExt.Teams.CustomActions.AddAtachmentsToChannel
+namespace WebCon.BpsExt.Teams.CustomActions.AddAtachmentsToChannel;
+
+public class GraphApiAttachmentsHelper(AddAttachmentToChannelConfig config, StringBuilder log, ActionContextInfo context) : GraphApiProvider(config.ConnectionId, log, context)
 {
-    public class GraphApiAttachmentsHelper : GraphApiProvider
+    internal async Task AddAttachmentsToChannelAsync(List<AttachmentData> attachments, AddAttachmentToChannelConfig config)
     {
-        public GraphApiAttachmentsHelper(AddAttachmentToChannelConfig config, StringBuilder log, ActionContextInfo context) : base(config.ConnectionId, log, context)
-        {
+        var graphClient = CreateGraphClient(config.UseProxy);
+        await UploadFilesToChannelAsync(config, graphClient, attachments);
+    }
 
-        }
+    private async Task UploadFilesToChannelAsync(AddAttachmentToChannelConfig config, GraphServiceClient graphClient, List<AttachmentData> attachments)
+    {
+        var filesFolder = await graphClient
+            .Teams[config.TeamId]
+            .Channels[$"{config.ChannelId.Replace(" ", "")}"]
+            .FilesFolder.GetAsync();
 
-        internal async Task AddAttachmentsToChannelAsync(List<AttachmentData> attachments, AddAttachmentToChannelConfig config)
-        {
-            var graphClient = CreateGraphClient(config.UseProxy);
-            await UploadFilesToChannelAsync(config, graphClient, attachments);
-        }
+        await Task.WhenAll(attachments.Select(att => UploadAsync(filesFolder.ParentReference.DriveId, filesFolder.Id, graphClient, att)));
+    }
 
-        private async Task UploadFilesToChannelAsync(AddAttachmentToChannelConfig config, GraphServiceClient graphClient, List<AttachmentData> attachments)
-        {
-            var filesFolder = await graphClient
-                .Teams[config.TeamId]
-                .Channels[$"{config.ChannelId.Replace(" ", "")}"]
-                .FilesFolder.GetAsync();
-
-            await Task.WhenAll(attachments.Select(att => UploadAsync(filesFolder.ParentReference.DriveId, filesFolder.Id, graphClient, att)));
-        }
-
-        private async Task UploadAsync(string driveId, string itemId, GraphServiceClient graphClient, AttachmentData att)
-        {
-            _logger.AppendLine($"Uploading {att?.FileName}");
-            var content = await att.GetContentAsync();
-            using (var stream = new MemoryStream(content))
-                await graphClient.Drives[driveId].Items[itemId].ItemWithPath(att.FileName).Content.PutAsync(stream);
-        }
+    private async Task UploadAsync(string driveId, string itemId, GraphServiceClient graphClient, AttachmentData att)
+    {
+        _logger.AppendLine($"Uploading {att?.FileName}");
+        var content = await att.GetContentAsync();
+        using var stream = new MemoryStream(content);
+        await graphClient.Drives[driveId].Items[itemId].ItemWithPath(att.FileName).Content.PutAsync(stream);
     }
 }

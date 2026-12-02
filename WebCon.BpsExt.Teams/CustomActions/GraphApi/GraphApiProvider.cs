@@ -7,36 +7,27 @@ using WebCon.WorkFlow.SDK.ActionPlugins.Model;
 using WebCon.WorkFlow.SDK.Tools.Data;
 using WebCon.WorkFlow.SDK.Tools.Data.Model;
 
-namespace WebCon.BpsExt.Teams.CustomActions.GraphApi
+namespace WebCon.BpsExt.Teams.CustomActions.GraphApi;
+
+public class GraphApiProvider(int connectionId, StringBuilder log, ActionContextInfo context)
 {
-    public class GraphApiProvider
+    internal readonly StringBuilder _logger = log;
+    internal readonly ActionContextInfo _context = context;
+
+    internal GraphServiceClient CreateGraphClient(bool useProxy)
     {
-        private int _connectionId;
-        internal StringBuilder _logger;
-        internal ActionContextInfo _context;
+        var connection = new ConnectionsHelper(_context).GetConnectionToWebService(new GetByConnectionParams(connectionId));
+        _logger.AppendLine("Creating graph client");
 
-        public GraphApiProvider(int connectionId, StringBuilder log, ActionContextInfo context)
+        var options = new ClientSecretCredentialOptions
         {
-            _connectionId = connectionId;
-            _logger = log;
-            _context = context;
-        }
+            AuthorityHost = AzureAuthorityHosts.AzurePublicCloud
+        };
 
-        internal GraphServiceClient CreateGraphClient(bool useProxy)
-        {
-            var connection = new ConnectionsHelper(_context).GetConnectionToWebService(new GetByConnectionParams(_connectionId));
-            _logger.AppendLine("Creating graph client");
+        if (useProxy)
+            options.Transport = new HttpClientTransport(new HttpClientHandler() { Proxy = new ConnectionsHelper(_context).GetProxy(connection.Url) });
 
-            var options = new ClientSecretCredentialOptions
-            {
-                AuthorityHost = AzureAuthorityHosts.AzurePublicCloud
-            };
-
-            if (useProxy)
-                options.Transport = new HttpClientTransport(new HttpClientHandler() { Proxy = new ConnectionsHelper(_context).GetProxy(connection.Url) });
-
-            var clientSecretCredential = new ClientSecretCredential(connection.AuthorizationServiceUrl, connection.ClientID, connection.ClientSecret, options);
-            return new GraphServiceClient(clientSecretCredential, new[] { "https://graph.microsoft.com/.default" });
-        }     
+        var clientSecretCredential = new ClientSecretCredential(connection.AuthorizationServiceUrl, connection.ClientID, connection.ClientSecret, options);
+        return new GraphServiceClient(clientSecretCredential, ["https://graph.microsoft.com/.default"]);
     }
 }
