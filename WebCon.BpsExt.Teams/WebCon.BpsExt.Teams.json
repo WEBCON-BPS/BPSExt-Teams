@@ -31,8 +31,8 @@
       "description": {
         "default": "Creates a team with one channel and adds to it all users who have access to the current workflow instance.",
         "translations": {
-          "pl": "Tworzy zespół z jednym kanałem i dodaje do niego wszystkich użytkowników, którzy mają dostęp do bieżącej instancji obiegu.",
-          "de": "Erstellt ein Team mit einem Kanal und fügt alle Benutzer hinzu, die Zugriff auf die aktuelle Workflow-Instanz haben."
+          "pl": "Tworzy zespół z jednym kanałem i dodaje do niego wszystkich użytkowników, którzy mają dostęp do bieżącego elementu obiegu.",
+          "de": "Erstellt ein Team mit einem Kanal und fügt alle Benutzer hinzu, die Zugriff auf das aktuelle Element haben."
         }
       },
       "assembly": "WebCon.BpsExt.Teams",
@@ -41,10 +41,10 @@
       "consents": {
         "connections:credentials": {
           "reason": {
-            "default": "Reads the client ID and client secret of the selected Microsoft Graph and WEBCON BPS REST API connections to authenticate against them.",
+            "default": "Reads the client ID and client secret of the selected Microsoft Graph and WEBCON REST API connections to authenticate against them.",
             "translations": {
-              "pl": "Odczytuje identyfikator klienta i klucz tajny wybranych połączeń do Microsoft Graph i REST API WEBCON BPS, aby się w nich uwierzytelnić.",
-              "de": "Liest die Client-ID und den geheimen Clientschlüssel der ausgewählten Verbindungen zu Microsoft Graph und zur WEBCON BPS REST API, um sich dort zu authentifizieren."
+              "pl": "Odczytuje identyfikator klienta i klucz tajny wybranych połączeń do Microsoft Graph i REST API WEBCON, aby się w nich uwierzytelnić.",
+              "de": "Liest die Client-ID und den geheimen Clientschlüssel der ausgewählten Verbindungen zu Microsoft Graph und zur WEBCON REST API, um sich dort zu authentifizieren."
             }
           }
         },
@@ -52,17 +52,17 @@
           "reason": {
             "default": "Checks the account type of each user with access to the instance, so that only user accounts are added to the team.",
             "translations": {
-              "pl": "Sprawdza typ konta każdego użytkownika z dostępem do instancji, aby do zespołu dodawać tylko konta użytkowników.",
-              "de": "Prüft den Kontotyp jedes Benutzers mit Zugriff auf die Instanz, damit nur Benutzerkonten zum Team hinzugefügt werden."
+              "pl": "Sprawdza typ konta każdego użytkownika z dostępem do elementu, aby do zespołu dodawać tylko konta użytkowników.",
+              "de": "Prüft den Kontotyp jedes Benutzers mit Zugriff auf das Element, damit nur Benutzerkonten zum Team hinzugefügt werden."
             }
           }
         },
         "network:outbound": {
           "reason": {
-            "default": "Reads the instance privileges from the WEBCON BPS REST API and creates the team and the channel through Microsoft Graph.",
+            "default": "Reads the instance privileges from the WEBCON REST API and creates the team and the channel through Microsoft Graph.",
             "translations": {
-              "pl": "Pobiera uprawnienia do instancji z REST API WEBCON BPS oraz tworzy zespół i kanał przez Microsoft Graph.",
-              "de": "Liest die Berechtigungen der Instanz aus der WEBCON BPS REST API und erstellt das Team und den Kanal über Microsoft Graph."
+              "pl": "Pobiera uprawnienia do elementu z REST API WEBCON oraz tworzy zespół i kanał przez Microsoft Graph.",
+              "de": "Liest die Berechtigungen des Elements aus der WEBCON REST API und erstellt das Team und den Kanal über Microsoft Graph."
             }
           }
         }
